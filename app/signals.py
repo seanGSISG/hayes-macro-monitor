@@ -19,7 +19,6 @@ Signal Framework (from "Suavemente" - January 2026):
 """
 
 from dataclasses import dataclass
-from datetime import datetime
 from typing import Optional
 import structlog
 
@@ -47,7 +46,7 @@ THRESHOLDS = {
 }
 
 
-def calculate_zec_btc_ratio(zec_price: float, btc_price: float) -> Optional[float]:
+def calculate_zec_btc_ratio(zec_price: Optional[float], btc_price: Optional[float]) -> Optional[float]:
     """
     Calculate ZEC/BTC ratio.
 
@@ -67,8 +66,8 @@ def calculate_zec_btc_ratio(zec_price: float, btc_price: float) -> Optional[floa
 
 
 def calculate_gas_10pct_rule(
-    current_gas: float,
-    january_baseline: float,
+    current_gas: Optional[float],
+    january_baseline: Optional[float],
 ) -> tuple[float, bool]:
     """
     Calculate the 10% rule for gas prices.
@@ -189,7 +188,7 @@ def calculate_all_signals(market_data: dict, baselines: dict) -> dict:
         signals['zec_btc_ratio'] = zec_btc
 
     # ETH/BTC ratio (DeFi vs BTC relative strength)
-    if market_data.get('eth_usd') and market_data.get('btc_usd'):
+    if market_data.get('eth_usd') and market_data.get('btc_usd') and market_data['btc_usd'] != 0:
         signals['eth_btc_ratio'] = market_data['eth_usd'] / market_data['btc_usd']
 
     # Gas 10% rule
